@@ -175,8 +175,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: 'e
                   numeral: '04',
                   titleEs: 'Sin conflictos de interés editoriales',
                   titleEn: 'No editorial conflicts of interest',
-                  descEs: 'Los ingresos publicitarios y de afiliados no influyen en la selección de estudios ni en las conclusiones editoriales. La publicidad se identifica claramente.',
-                  descEn: 'Advertising and affiliate revenue does not influence study selection or editorial conclusions. Advertising is clearly identified.',
+                  descEs: 'Los ingresos de afiliados no influyen en la selección de estudios ni en las conclusiones editoriales.',
+                  descEn: 'Affiliate revenue does not influence study selection or editorial conclusions.',
                 },
               ].map((item) => (
                 <div key={item.numeral} className="flex gap-8 items-start border border-zinc-800 rounded-2xl p-8 bg-zinc-900/30">

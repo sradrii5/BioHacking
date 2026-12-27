@@ -24,7 +24,7 @@ async function run() {
   const biorxiv = new BioRxivService();
   const transformer = new AITransformerService();
 
-  console.log('🤖 [CRON] Starting daily bot (1 study/day, structured pipeline)...');
+  console.log('🤖 [CRON] Starting weekly bot (1 study/run, structured pipeline)...');
 
   try {
     // 1. Gather a small pool of candidates so we can skip already-published ones
@@ -82,8 +82,7 @@ async function run() {
 
       // 3. Transform both locales concurrently (each is a sequential Groq/Gemini
       // chain on its own, and the two are independent — running them in parallel
-      // instead of a sequential loop is what keeps the whole run inside Vercel's
-      // 60s function cap on the Hobby plan).
+      // instead of a sequential loop roughly halves the run time).
       const published: Record<string, string> = {};
       const locales = ['es', 'en'] as const;
       const transformResults = await Promise.all(

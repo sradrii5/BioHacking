@@ -21,7 +21,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
     <LegalLayout title={dict.legal.privacy_title} lang={lang} dict={dict}>
       {lang === 'es' ? (
         <>
-          <p>Última actualización: 4 de junio de 2026</p>
+          <p>Última actualización: 27 de diciembre de 2026</p>
 
           <h2>1. Responsable del Tratamiento</h2>
           <p>
@@ -32,45 +32,38 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           </p>
 
           <h2>2. Datos que Recopilamos</h2>
-          <p>Recopilamos los siguientes tipos de datos:</p>
           <ul>
-            <li><strong>Datos proporcionados voluntariamente:</strong> nombre y dirección de correo electrónico cuando se suscribe a nuestra newsletter o nos contacta mediante el formulario de contacto.</li>
-            <li><strong>Datos de navegación (cookies):</strong> información técnica como dirección IP (anonimizada), tipo de navegador, páginas visitadas y duración de la sesión, recopilada automáticamente a través de cookies y tecnologías similares.</li>
+            <li><strong>Newsletter:</strong> su dirección de correo electrónico y el idioma elegido.</li>
+            <li><strong>Formulario de contacto:</strong> nombre, correo electrónico, asunto y mensaje.</li>
+            <li><strong>Datos técnicos:</strong> dirección IP y datos de la petición, que nuestro proveedor de alojamiento trata para servir la web y protegerla. Al usar los formularios de newsletter o contacto guardamos además su IP para limitar abusos.</li>
           </ul>
 
           <h2>3. Finalidad del Tratamiento</h2>
-          <p>Sus datos se utilizan exclusivamente para:</p>
           <ul>
-            <li>Enviar la newsletter y comunicaciones editoriales solicitadas.</li>
-            <li>Responder a consultas enviadas a través del formulario de contacto.</li>
-            <li>Analizar el tráfico del sitio web para mejorar la experiencia de usuario (mediante Google Analytics).</li>
+            <li>Enviar la newsletter que usted ha solicitado.</li>
+            <li>Responder a las consultas del formulario de contacto.</li>
+            <li>Mantener la web segura y evitar usos abusivos.</li>
           </ul>
 
           <h2>4. Base Jurídica del Tratamiento</h2>
           <ul>
-            <li><strong>Consentimiento explícito</strong> para el envío de newsletter y para el uso de cookies no esenciales.</li>
-            <li><strong>Interés legítimo</strong> para el análisis estadístico del tráfico con datos anonimizados.</li>
-            <li><strong>Obligación legal</strong> cuando la ley nos requiera conservar ciertos datos.</li>
+            <li><strong>Consentimiento</strong> para el envío de la newsletter y para atender su consulta.</li>
+            <li><strong>Interés legítimo</strong> para la seguridad del sitio y la prevención de abusos.</li>
           </ul>
 
-          <h2>5. Cookies y Tecnologías de Seguimiento</h2>
-          <p>Este sitio utiliza los siguientes tipos de cookies:</p>
-          <ul>
-            <li><strong>Cookies esenciales:</strong> necesarias para el funcionamiento básico del sitio. No requieren consentimiento.</li>
-            <li><strong>Cookies de análisis (Google Analytics):</strong> recopilan datos de uso de forma anonimizada para mejorar el contenido. Requieren su consentimiento.</li>
-          </ul>
-          <p>Puede gestionar o deshabilitar las cookies desde la configuración de su navegador en cualquier momento.</p>
+          <h2>5. Cookies</h2>
+          <p>Este sitio no utiliza cookies de análisis ni de publicidad. La única cookie propia es la de sesión del panel de administración, que no afecta a los visitantes.</p>
+          <p>Algunas imágenes se cargan desde Unsplash, que recibe su dirección IP al servirlas. Los enlaces a tiendas o sitios de terceros (incluidos los de afiliado) se rigen por las políticas de esos sitios.</p>
 
           <h2>6. Retención de Datos</h2>
           <ul>
-            <li><strong>Datos de newsletter:</strong> conservados mientras mantenga la suscripción activa. Se eliminan en un plazo de 30 días tras la solicitud de baja.</li>
-            <li><strong>Datos de contacto:</strong> eliminados en un plazo de 12 meses desde la última comunicación.</li>
-            <li><strong>Datos de análisis:</strong> anonimizados y retenidos según la configuración de Google Analytics (por defecto, 26 meses).</li>
+            <li><strong>Newsletter:</strong> mientras mantenga la suscripción. Al darse de baja dejamos de enviarle correos y conservamos la dirección marcada como dada de baja. Puede pedir su eliminación completa.</li>
+            <li><strong>Contacto:</strong> el tiempo necesario para atender su consulta. Puede pedir su eliminación en cualquier momento.</li>
           </ul>
 
           <h2>7. Transferencia Internacional de Datos</h2>
           <p>
-            Utilizamos servicios de terceros (Google, Vercel, Supabase) que pueden transferir datos fuera del Espacio Económico Europeo. Estos proveedores están sujetos a mecanismos de transferencia adecuados, como las Cláusulas Contractuales Tipo aprobadas por la Comisión Europea o el Marco de Privacidad de Datos UE-EE.UU.
+            Utilizamos como proveedores a Cloudflare (alojamiento y seguridad), Supabase (base de datos) y Resend (envío de correos), que pueden tratar datos fuera del Espacio Económico Europeo bajo sus mecanismos de transferencia, como las Cláusulas Contractuales Tipo o el Marco de Privacidad de Datos UE-EE.UU.
           </p>
 
           <h2>8. Sus Derechos (RGPD)</h2>
@@ -99,7 +92,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
         </>
       ) : (
         <>
-          <p>Last updated: June 4, 2026</p>
+          <p>Last updated: December 27, 2026</p>
 
           <h2>1. Data Controller</h2>
           <p>
@@ -109,45 +102,38 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           </p>
 
           <h2>2. Data We Collect</h2>
-          <p>We collect the following types of data:</p>
           <ul>
-            <li><strong>Voluntarily provided data:</strong> name and email address when you subscribe to our newsletter or contact us via the contact form.</li>
-            <li><strong>Browsing data (cookies):</strong> technical information such as anonymized IP address, browser type, pages visited, and session duration, collected automatically through cookies and similar technologies.</li>
+            <li><strong>Newsletter:</strong> your email address and chosen language.</li>
+            <li><strong>Contact form:</strong> name, email address, subject and message.</li>
+            <li><strong>Technical data:</strong> IP address and request data, processed by our hosting provider to serve and protect the site. When you use the newsletter or contact forms we also store your IP to limit abuse.</li>
           </ul>
 
           <h2>3. Purpose of Processing</h2>
-          <p>Your data is used exclusively to:</p>
           <ul>
-            <li>Send the newsletter and editorial communications you requested.</li>
+            <li>Send the newsletter you requested.</li>
             <li>Respond to inquiries submitted through the contact form.</li>
-            <li>Analyze website traffic to improve user experience (via Google Analytics).</li>
+            <li>Keep the site secure and prevent abuse.</li>
           </ul>
 
           <h2>4. Legal Basis for Processing</h2>
           <ul>
-            <li><strong>Explicit consent</strong> for newsletter delivery and for the use of non-essential cookies.</li>
-            <li><strong>Legitimate interest</strong> for statistical traffic analysis using anonymized data.</li>
-            <li><strong>Legal obligation</strong> when required by law to retain certain data.</li>
+            <li><strong>Consent</strong> for newsletter delivery and for handling your inquiry.</li>
+            <li><strong>Legitimate interest</strong> for site security and abuse prevention.</li>
           </ul>
 
-          <h2>5. Cookies and Tracking Technologies</h2>
-          <p>This site uses the following types of cookies:</p>
-          <ul>
-            <li><strong>Essential cookies:</strong> necessary for basic website functionality. No consent required.</li>
-            <li><strong>Analytics cookies (Google Analytics):</strong> collect anonymized usage data to improve content. Require your consent.</li>
-          </ul>
-          <p>You can manage or disable cookies from your browser settings at any time.</p>
+          <h2>5. Cookies</h2>
+          <p>This site does not use analytics or advertising cookies. Its only first-party cookie is the admin panel session cookie, which does not affect visitors.</p>
+          <p>Some images are loaded from Unsplash, which receives your IP address when serving them. Links to third-party stores or sites (including affiliate links) are governed by those sites' policies.</p>
 
           <h2>6. Data Retention</h2>
           <ul>
-            <li><strong>Newsletter data:</strong> retained while your subscription is active. Deleted within 30 days of an unsubscribe request.</li>
-            <li><strong>Contact data:</strong> deleted within 12 months of the last communication.</li>
-            <li><strong>Analytics data:</strong> anonymized and retained per Google Analytics settings (default: 26 months).</li>
+            <li><strong>Newsletter:</strong> while you stay subscribed. When you unsubscribe we stop emailing you and keep the address marked as unsubscribed. You can ask us to delete it entirely.</li>
+            <li><strong>Contact:</strong> as long as needed to handle your inquiry. You can ask us to delete it at any time.</li>
           </ul>
 
           <h2>7. International Data Transfers</h2>
           <p>
-            We use third-party services (Google, Vercel, Supabase) that may transfer data outside the European Economic Area. These providers are subject to appropriate transfer mechanisms, such as Standard Contractual Clauses approved by the European Commission or the EU-U.S. Data Privacy Framework.
+            Our providers are Cloudflare (hosting and security), Supabase (database) and Resend (email delivery), which may process data outside the European Economic Area under their transfer mechanisms, such as Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.
           </p>
 
           <h2>8. Your Rights (GDPR)</h2>
