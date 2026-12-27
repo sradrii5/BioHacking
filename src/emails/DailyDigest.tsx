@@ -40,7 +40,7 @@ export const DailyDigestEmail = ({
           
           <Section style={content}>
             <Heading style={heading}>
-              {lang === 'es' ? 'Tu dosis diaria de longevidad' : 'Your daily longevity dose'}
+              {lang === 'es' ? 'Tu dosis semanal de longevidad' : 'Your weekly longevity dose'}
             </Heading>
             <Text style={articleTitle}>{title}</Text>
             <Text style={paragraph}>{tldr}</Text>

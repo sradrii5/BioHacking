@@ -35,8 +35,8 @@ export const WelcomeEmail = ({ lang = 'es' }: WelcomeEmailProps) => {
             </Heading>
             <Text style={paragraph}>
               {lang === 'es' 
-                ? 'Gracias por unirte a nuestra comunidad de élite. A partir de mañana, recibirás cada día a las 06:00 AM un resumen con los descubrimientos más punteros sobre longevidad, biohacking y ciencia de vanguardia.' 
-                : 'Thank you for joining our elite community. Starting tomorrow, every day at 06:00 AM you will receive a summary of the most cutting-edge discoveries in longevity, biohacking, and advanced science.'}
+                ? 'Gracias por unirte a nuestra comunidad de élite. Cada domingo en que haya novedades recibirás un resumen con los descubrimientos más punteros sobre longevidad, biohacking y ciencia de vanguardia.' 
+                : 'Thank you for joining our elite community. Every Sunday with new research, you will receive a summary of the most cutting-edge discoveries in longevity, biohacking, and advanced science.'}
             </Text>
             <Text style={paragraph}>
               {lang === 'es'
