@@ -3,9 +3,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import sanitizeHtml from 'sanitize-html';
 import { getSupabaseAdmin } from '@/lib/supabase';
+import { getArticles, getProducts } from '@/lib/content';
 import { ScientificSourceCard } from '@/components/ScientificSourceCard';
 import { NewsletterForm } from '@/components/NewsletterForm';
-import { AdSenseUnit } from '@/components/AdSenseUnit';
 import { AITransformerService } from '@/lib/services/ai-transformer';
 import { Footer } from '@/components/Footer';
 import { TrustScoreTooltip } from '@/components/TrustScoreTooltip';
@@ -19,14 +19,17 @@ interface Props {
   }>;
 }
 
+export const dynamicParams = false;
+
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  return (await getArticles())
+    .filter((a) => (a.seo_metadata?.locale || 'es') === params.lang)
+    .map((a) => ({ slug: a.slug as string }));
+}
+
 export async function generateMetadata({ params }: Props) {
   const { lang, slug } = await params;
-  const supabase = getSupabaseAdmin();
-  const { data: article } = await supabase
-    .from('articles')
-    .select('title, tl_dr, cover_image_url')
-    .eq('slug', slug)
-    .single();
+  const article = (await getArticles()).find((a) => a.slug === slug);
 
   const imageUrl = article?.cover_image_url || 'https://www.biohackerage.com/og-image.png';
 
@@ -62,26 +65,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function ArticlePage({ params }: Props) {
   const { lang, slug } = await params;
   const dict = await getDictionary(lang);
-  const supabase = getSupabaseAdmin();
   const transformer = new AITransformerService();
 
-  // Fetch article, source study AND products for auto-linking
-  const [articleRes, productsRes] = await Promise.all([
-    supabase
-      .from('articles')
-      .select(`*, studies (*)`)
-      .eq('slug', slug)
-      .single(),
-    supabase
-      .from('products')
-      .select('keywords, affiliate_link')
-  ]);
+  const article = (await getArticles()).find((a) => a.slug === slug);
+  const products = await getProducts();
 
-  const { data: article, error } = articleRes;
-  const { data: products } = productsRes;
-
-  if (error || !article) {
-    console.error('Error fetching article:', error);
+  if (!article) {
     return notFound();
   }
 
@@ -90,7 +79,7 @@ export default async function ArticlePage({ params }: Props) {
 
   if (!sourceUrl) {
     const titleSnippet = article.title.substring(0, 40);
-    const { data: matchedStudy } = await supabase
+    const { data: matchedStudy } = await getSupabaseAdmin()
       .from('studies')
       .select('source_url')
       .ilike('title', `%${titleSnippet}%`)
@@ -339,11 +328,6 @@ export default async function ArticlePage({ params }: Props) {
                 />
               </section>
 
-              {/* AdSense Sidebar */}
-              <AdSenseUnit
-                slot="article_sidebar"
-                className="h-[300px] xl:h-[600px]"
-              />
             </div>
           </aside>
         </div>

@@ -30,7 +30,6 @@ export default function AdminEditArticleClient({ article, lang }: any) {
       if (data.success) {
         alert('Artículo actualizado con éxito! ✨');
         router.push(`/${lang}/admin`);
-        router.refresh();
       } else {
         alert('Error: ' + data.error);
       }

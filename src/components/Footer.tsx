@@ -36,13 +36,13 @@ export function Footer({ lang, dict }: Props) {
                 <Link href={`/${lang}`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
                   {isEs ? 'Inicio' : 'Home'}
                 </Link>
-                <Link href={`/${lang}?cat=Protocolos`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
+                <Link href={`/${lang}/category/protocolos`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
                   {dict.nav.protocols}
                 </Link>
-                <Link href={`/${lang}?cat=Recomendaciones`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
+                <Link href={`/${lang}/category/recomendaciones`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
                   {dict.nav.supplements}
                 </Link>
-                <Link href={`/${lang}?cat=Ciencia`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
+                <Link href={`/${lang}/category/ciencia`} className="text-zinc-400 hover:text-white text-xs font-semibold transition-colors">
                   {dict.nav.science}
                 </Link>
               </div>

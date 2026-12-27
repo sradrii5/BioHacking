@@ -1,5 +1,4 @@
 import { getSupabaseAdmin } from '@/lib/supabase';
-import { NextResponse } from 'next/server';
 
 /**
  * Rate limiting using Supabase (PostgreSQL).
@@ -26,7 +25,7 @@ interface RateLimitConfig {
 export async function checkRateLimit(
   ip: string,
   config: RateLimitConfig
-): Promise<NextResponse | null> {
+): Promise<Response | null> {
   const key = `rl:${config.prefix}:${ip}`;
   const now = new Date();
   const windowStart = new Date(now.getTime() - config.windowMs);
@@ -67,7 +66,7 @@ export async function checkRateLimit(
       );
       const retryAfterSecs = Math.ceil((resetAt.getTime() - now.getTime()) / 1000);
 
-      return NextResponse.json(
+      return Response.json(
         { error: 'Demasiadas solicitudes. Inténtalo más tarde.' },
         {
           status: 429,
@@ -90,14 +89,9 @@ export async function checkRateLimit(
   }
 }
 
-/**
- * Extract the real IP from a request.
- * Respects Vercel's x-forwarded-for header.
- */
+/** IP real del visitante (la pone Cloudflare y no se puede falsificar). */
 export function getIp(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return 'anonymous';
+  return req.headers.get('cf-connecting-ip') || 'anonymous';
 }
 
 // Pre-configured limiters for each endpoint

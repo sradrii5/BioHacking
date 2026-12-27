@@ -24,7 +24,7 @@ async function sendInBatches<T>(
         try {
           await processor(item);
         } catch (error) {
-          console.error('❌ Error processing email in concurrent batch:', error);
+          console.error('❌ Error processing email in concurrent batch');
         }
       })
     );
@@ -74,9 +74,9 @@ export async function sendWeeklyDigest({
     });
 
     if (error) {
-      console.error(`❌ Resend Error (${subscriber.email}):`, error);
+      console.error('❌ Resend Error:', error.name);
     } else {
-      console.log(`✅ Weekly email sent to ${subscriber.email}:`, data?.id);
+      console.log('✅ Weekly email sent:', data?.id);
     }
   });
 }
@@ -123,9 +123,9 @@ export async function sendDailyDigest({
     });
 
     if (error) {
-      console.error(`❌ Resend Error (${subscriber.email}):`, error);
+      console.error('❌ Resend Error:', error.name);
     } else {
-      console.log(`✅ Daily email sent to ${subscriber.email}:`, data?.id);
+      console.log('✅ Daily email sent:', data?.id);
     }
   });
 }
@@ -146,7 +146,7 @@ export async function sendWelcomeEmail({
   const FROM_EMAIL = process.env.EMAIL_FROM || 'Biohacker Age <newsletter@biohackerage.com>';
 
   try {
-    console.log(`📩 Sending welcome email to: ${email}`);
+    
     const emailHtml = await render(React.createElement(WelcomeEmail, { lang }));
     const emailText = await render(React.createElement(WelcomeEmail, { lang }), { plainText: true });
 
@@ -169,7 +169,7 @@ export async function sendWelcomeEmail({
       console.log('✅ Welcome email sent successfully:', data?.id);
     }
   } catch (error) {
-    console.error(`❌ Critical failure sending welcome email to ${email}:`, error);
+    console.error('❌ Critical failure sending welcome email:', error);
   }
 }
 

@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
-import { getSupabaseAdmin } from '@/lib/supabase';
+import { getArticles } from '@/lib/content';
+
+export const dynamic = 'force-static';
 
 /**
  * Dynamic Sitemap Generator for Biohacker Age
@@ -7,7 +9,6 @@ import { getSupabaseAdmin } from '@/lib/supabase';
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.biohackerage.com';
-  const supabase = getSupabaseAdmin();
 
   // 1. Static Pages
   const staticPages = [
@@ -36,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ['es', 'en'].forEach(lang => {
     categories.forEach(cat => {
       categoryEntries.push({
-        url: `${baseUrl}/${lang}?cat=${cat}`,
+        url: `${baseUrl}/${lang}/category/${cat.toLowerCase()}`,
         lastModified: new Date(),
         changeFrequency: 'weekly',
         priority: 0.8,
@@ -44,13 +45,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   });
 
-  const { data: articles } = await supabase
-    .from('articles')
-    .select('slug, created_at, seo_metadata')
-    .eq('status', 'published')
-    .order('created_at', { ascending: false });
+  const articles = await getArticles();
 
-  const articleEntries: MetadataRoute.Sitemap = (articles || []).map((article) => {
+  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => {
     const lang = article.seo_metadata?.locale || 'es';
     return {
       url: `${baseUrl}/${lang}/${article.slug}`,

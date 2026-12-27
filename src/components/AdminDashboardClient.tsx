@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; dot: string }> = {
   pending:    { label: 'En cola',      color: 'text-yellow-400', dot: 'bg-yellow-400 animate-pulse' },
@@ -29,26 +28,19 @@ export default function AdminDashboardClient({ lang, recentArticles, products }:
 
   // Poll queue status every 10s
   const fetchQueue = useCallback(async () => {
-    const { data } = await supabase
-      .from('ingestion_queue')
-      .select('id, query, locale, status, error_message, created_at, processed_at')
-      .order('created_at', { ascending: false })
-      .limit(20);
+    const res = await fetch('/api/admin/queue');
+    if (!res.ok) return;
+    const { data } = await res.json();
     if (data) setQueueJobs(data);
   }, []);
 
   const loadMoreArticles = async () => {
     setLoadingMore(true);
     const nextPage = page + 1;
-    const from = nextPage * 50;
-    const to = from + 49;
 
     try {
-      const { data, error } = await supabase
-        .from('articles')
-        .select('id, title, created_at, trust_score, seo_metadata, slug')
-        .order('created_at', { ascending: false })
-        .range(from, to);
+      const res = await fetch(`/api/admin/articles?offset=${nextPage * 50}`);
+      const { data } = await res.json();
 
       if (data && data.length > 0) {
         setArticles(prev => [...prev, ...data]);
@@ -94,11 +86,17 @@ export default function AdminDashboardClient({ lang, recentArticles, products }:
     (a.seo_metadata?.locale || 'es').includes(searchTerm.toLowerCase())
   );
 
+  const reloadArticles = async () => {
+    const res = await fetch('/api/admin/articles?offset=0');
+    if (!res.ok) return;
+    const { data } = await res.json();
+    setArticles(data);
+    setPage(0);
+    setHasMore(data.length === 50);
+  };
+
   const handleRetryJob = async (jobId: string) => {
-    await supabase
-      .from('ingestion_queue')
-      .update({ status: 'pending', error_message: null })
-      .eq('id', jobId);
+    await fetch(`/api/admin/queue/${jobId}/retry`, { method: 'POST' });
     fetchQueue();
   };
 
@@ -113,9 +111,7 @@ export default function AdminDashboardClient({ lang, recentArticles, products }:
       const data = await res.json();
       if (data.success) {
         alert('Social Pack generado! Recargando datos...');
-        // Refresh local list
-        const { data: updated } = await supabase.from('articles').select('*').order('created_at', { ascending: false });
-        if (updated) setArticles(updated);
+        await reloadArticles();
       }
     } catch (err) {
       alert('Error generando el pack');
@@ -323,22 +319,14 @@ export default function AdminDashboardClient({ lang, recentArticles, products }:
               Cola Activa
             </h2>
             <div className="flex flex-col gap-3">
-              <button 
-                onClick={async () => {
-                  const res = await fetch('/api/cron/worker', {
-                    headers: { 'Authorization': `Bearer biohacker_secret_2026` }
-                  });
-                  const data = await res.json();
-                  alert(`Sesión finalizada: ${data.processed} artículos procesados.`);
-                  fetchQueue();
-                  // Refresh articles
-                  const { data: updated } = await supabase.from('articles').select('*').order('created_at', { ascending: false });
-                  if (updated) setArticles(updated);
-                }}
-                className="w-full text-xs font-black uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-4 rounded-xl border border-emerald-500/30 transition-all shadow-lg shadow-emerald-900/20 active:scale-95 flex items-center justify-center gap-2"
+              <a
+                href="https://github.com/sradrii5/BioHacking/actions/workflows/publish.yml"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full text-xs font-black uppercase tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-4 rounded-xl border border-emerald-500/30 transition-all flex items-center justify-center gap-2"
               >
-                ⚡ Procesar Ingesta Ahora
-              </button>
+                ⚡ Procesar y publicar (GitHub Actions)
+              </a>
               <button 
                 onClick={handleClearQueue}
                 className="w-full text-[10px] font-black uppercase tracking-widest bg-slate-800 text-slate-400 py-3 rounded-xl border border-slate-700 hover:text-white transition-all flex items-center justify-center gap-2"
@@ -435,7 +423,7 @@ export default function AdminDashboardClient({ lang, recentArticles, products }:
                           </button>
 
                           <Link 
-                            href={`/${lang}/admin/edit/${article.id}`}
+                            href={`/${lang}/admin/edit?id=${article.id}`}
                             className="text-[10px] font-black uppercase tracking-widest text-emerald-500 hover:text-emerald-400"
                           >
                             ✏️ Editar

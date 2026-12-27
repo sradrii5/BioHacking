@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import Script from "next/script";
-import { Analytics } from "@vercel/analytics/react";
 import "../globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -13,6 +12,12 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
 });
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ lang: "es" }, { lang: "en" }];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: 'en' | 'es' }> }) {
   const { lang } = await params;
@@ -98,16 +103,7 @@ export default async function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/* Google AdSense Verification */}
-        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-          ></script>
-        )}
         {children}
-        <Analytics />
       </body>
     </html>
   );

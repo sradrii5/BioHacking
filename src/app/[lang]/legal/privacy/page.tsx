@@ -36,7 +36,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <ul>
             <li><strong>Datos proporcionados voluntariamente:</strong> nombre y dirección de correo electrónico cuando se suscribe a nuestra newsletter o nos contacta mediante el formulario de contacto.</li>
             <li><strong>Datos de navegación (cookies):</strong> información técnica como dirección IP (anonimizada), tipo de navegador, páginas visitadas y duración de la sesión, recopilada automáticamente a través de cookies y tecnologías similares.</li>
-            <li><strong>Datos de publicidad:</strong> a través de Google AdSense, se pueden recopilar datos de comportamiento de navegación para mostrar anuncios personalizados.</li>
           </ul>
 
           <h2>3. Finalidad del Tratamiento</h2>
@@ -45,7 +44,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
             <li>Enviar la newsletter y comunicaciones editoriales solicitadas.</li>
             <li>Responder a consultas enviadas a través del formulario de contacto.</li>
             <li>Analizar el tráfico del sitio web para mejorar la experiencia de usuario (mediante Google Analytics).</li>
-            <li>Mostrar publicidad relevante a través de Google AdSense.</li>
           </ul>
 
           <h2>4. Base Jurídica del Tratamiento</h2>
@@ -60,7 +58,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <ul>
             <li><strong>Cookies esenciales:</strong> necesarias para el funcionamiento básico del sitio. No requieren consentimiento.</li>
             <li><strong>Cookies de análisis (Google Analytics):</strong> recopilan datos de uso de forma anonimizada para mejorar el contenido. Requieren su consentimiento.</li>
-            <li><strong>Cookies de publicidad (Google AdSense):</strong> utilizadas por Google para mostrar anuncios basados en sus intereses y visitas previas. Google puede usar estos datos conforme a su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad</a>. Puede optar por no recibir publicidad personalizada en <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Configuración de anuncios de Google</a>.</li>
           </ul>
           <p>Puede gestionar o deshabilitar las cookies desde la configuración de su navegador en cualquier momento.</p>
 
@@ -116,7 +113,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <ul>
             <li><strong>Voluntarily provided data:</strong> name and email address when you subscribe to our newsletter or contact us via the contact form.</li>
             <li><strong>Browsing data (cookies):</strong> technical information such as anonymized IP address, browser type, pages visited, and session duration, collected automatically through cookies and similar technologies.</li>
-            <li><strong>Advertising data:</strong> through Google AdSense, browsing behavior data may be collected to show personalized ads.</li>
           </ul>
 
           <h2>3. Purpose of Processing</h2>
@@ -125,7 +121,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
             <li>Send the newsletter and editorial communications you requested.</li>
             <li>Respond to inquiries submitted through the contact form.</li>
             <li>Analyze website traffic to improve user experience (via Google Analytics).</li>
-            <li>Display relevant advertising through Google AdSense.</li>
           </ul>
 
           <h2>4. Legal Basis for Processing</h2>
@@ -140,7 +135,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <ul>
             <li><strong>Essential cookies:</strong> necessary for basic website functionality. No consent required.</li>
             <li><strong>Analytics cookies (Google Analytics):</strong> collect anonymized usage data to improve content. Require your consent.</li>
-            <li><strong>Advertising cookies (Google AdSense):</strong> used by Google to show ads based on your interests and previous visits. Google may use this data in accordance with their <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
           </ul>
           <p>You can manage or disable cookies from your browser settings at any time.</p>
 

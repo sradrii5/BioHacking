@@ -75,9 +75,9 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: 'e
             Los estudios científicos citados pertenecen a sus respectivos autores e instituciones.
           </p>
 
-          <h2>6. Publicidad y Afiliados</h2>
+          <h2>6. Afiliados</h2>
           <p>
-            Este sitio muestra publicidad a través de Google AdSense. Biohacker Age también puede incluir
+            Biohacker Age puede incluir
             enlaces de afiliado a productos relacionados con el biohacking y la longevidad. Estos enlaces
             se identifican claramente. Las comisiones de afiliado no influyen en la selección ni en la
             valoración editorial del contenido científico.
@@ -158,9 +158,9 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: 'e
             Scientific studies cited remain the property of their respective authors and institutions.
           </p>
 
-          <h2>6. Advertising and Affiliates</h2>
+          <h2>6. Affiliates</h2>
           <p>
-            This site displays advertising through Google AdSense. Biohacker Age may also include
+            Biohacker Age may include
             affiliate links to biohacking and longevity-related products. These links are clearly
             identified. Affiliate commissions do not influence the selection or editorial evaluation
             of scientific content.

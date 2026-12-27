@@ -1,0 +1,6 @@
+/             /es              302
+/admin        /es/admin        302
+/about        /es/about        302
+/contact      /es/contact      302
+/unsubscribe  /es/unsubscribe  302
+/legal/*      /es/legal/:splat 302

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "bot": "tsx src/scripts/bot/main.ts"
+    "bot": "tsx src/scripts/bot/main.ts",
+    "postbuild": "node scripts/prune-export.mjs"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -15,14 +16,12 @@
     "@react-email/render": "^2.0.8",
     "@supabase/supabase-js": "^2.105.1",
     "@types/sanitize-html": "^2.16.1",
-    "@vercel/analytics": "^2.0.1",
     "axios": "^1.15.2",
     "date-fns": "^4.1.0",
     "dotenv": "^17.4.2",
     "groq-sdk": "^1.1.2",
     "lucide-react": "^1.11.0",
     "next": "^16.2.10",
-    "node-cron": "^4.2.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "resend": "^6.12.2",
@@ -39,6 +38,7 @@
     "eslint-config-next": "16.2.4",
     "tailwindcss": "^4",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   }
 }

@@ -8,7 +8,6 @@ export default function LogoutButton({ lang }: { lang: string }) {
   const handleLogout = async () => {
     await fetch('/api/admin/auth', { method: 'DELETE' });
     router.push(`/${lang}/admin/login`);
-    router.refresh();
   };
 
   return (
